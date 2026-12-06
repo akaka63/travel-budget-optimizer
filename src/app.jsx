@@ -2,10 +2,10 @@ import React, { useRef, useState } from 'react';
 import { Field, Metric, num, yen } from './ui.jsx';
 
 const categories = [
-  { label: '交通費', unit: 6000, color: '#2661c9' },
-  { label: '宿泊費', unit: 6500, color: '#297957' },
-  { label: '食費', unit: 2500, color: '#9c540f' },
-  { label: '観光費', unit: 1500, color: '#784bc1' },
+  { label: '交通費', unit: 6000, color: '#72aaff' },
+  { label: '宿泊費', unit: 6500, color: '#72d9be' },
+  { label: '食費', unit: 2500, color: '#f2b276' },
+  { label: '観光費', unit: 1500, color: '#c8a8fb' },
 ];
 
 function calculateBudget({ name, people, days, budget, priority }) {
@@ -77,20 +77,22 @@ export function Budget() {
           <Metric label="残金">{yen(current.left)}</Metric>
         </div>
         {current.left < 0 && <p className="warn">見込み総額が予算を {yen(-current.left)} 超えています。</p>}
-        <div className="budget-chart" style={{ background: 'conic-gradient(' + stops.join(',') + ')' }} aria-hidden="true" />
-        <table><thead><tr><th>費目</th><th>全員分</th><th>割合</th></tr></thead>
+        <div className="budget-detail">
+          <div className="budget-chart" style={{ background: 'conic-gradient(' + stops.join(',') + ')' }} aria-hidden="true" />
+          <div className="scroll"><table><thead><tr><th>費目</th><th>全員分</th><th>割合</th></tr></thead>
           <tbody>{categories.map(({ label, color }, i) => <tr key={label}>
             <td><span className="chip" style={{ background: color }} />{label}</td>
             <td>{yen(current.allocation[i])}</td><td>{num(current.allocation[i] / current.total * 100)}%</td>
           </tr>)}</tbody>
-        </table>
-        <div className="row" style={{ marginTop: 14 }}><button type="button" onClick={addPlan}>このプランを比較に追加</button></div>
+          </table></div>
+        </div>
+        <div className="row"><button type="button" onClick={addPlan}>このプランを比較に追加</button></div>
         <p className="status">{status}</p>
       </section>
     </div>
     {plans.length > 0 && <section className="panel">
       <h2>プラン比較</h2>
-      <div className="scroll" tabIndex={0}><table><thead><tr>
+      <div className="scroll" tabIndex={0} role="region" aria-label="プランの比較表"><table className="comparison-table"><thead><tr>
         <th>プラン</th><th>条件</th><th>予算</th>{categories.map(({ label }) => <th key={label}>{label}</th>)}
         <th>見込み総額</th><th>一人当たり</th><th>残金</th><th>操作</th>
       </tr></thead><tbody>{plans.map(plan => <tr key={plan.id}>

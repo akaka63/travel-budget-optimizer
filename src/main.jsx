@@ -7,7 +7,10 @@ function App() {
   return <>
     <main className="wrap">
       <header className="apphead">
-        <span className="icon" aria-hidden="true" style={{ '--tint': "#dff5f5", '--tone': "#096065" }}>✈</span>
+        <div className="head-controls">
+          <span className="icon" aria-hidden="true">✈</span>
+          <a className="source-link" href="https://github.com/akaka63/travel-budget-optimizer">GitHub</a>
+        </div>
         <div><h1>旅行予算最適化アプリ</h1><p>費用を自動配分し、旅行プランを比べる。</p></div>
       </header>
       <Budget />
