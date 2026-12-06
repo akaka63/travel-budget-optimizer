@@ -196,3 +196,15 @@ td input[type=number] { width: 4.5em; }
 .chip { display: inline-block; width: 9px; height: 9px; margin-right: 7px; border-radius: 3px; }
 .comparison-table { min-width: 640px; }
 @media (max-width: 485px) { .budget-detail { grid-template-columns: minmax(0, 1fr); } .budget-chart { width: 134px; } }
+
+@media (min-width: 641px) {
+  .apphead {
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    align-items: center;
+    padding: clamp(20px, 2.5vw, 29px);
+  }
+  .head-controls { display: contents; }
+  .apphead .icon { grid-row: 1; grid-column: 1; align-self: start; margin-top: 5px; }
+  .apphead .source-link { grid-row: 1; grid-column: 3; justify-self: end; }
+  .apphead > :last-child { grid-row: 1; grid-column: 2; }
+}
