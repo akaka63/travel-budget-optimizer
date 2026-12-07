@@ -20,6 +20,18 @@ function calculateBudget({ name, people, days, budget, priority }) {
   return { name, people, days, budget, allocation, total, left: budget - total };
 }
 
+function downloadCsv(filename, rows) {
+  const quote = value => {
+    const text = String(value);
+    const safe = typeof value === 'string' && /^[\t\r\n ]*[=+\-@]/.test(text) ? "'" + text : text;
+    return '"' + safe.replaceAll('"', '""') + '"';
+  };
+  const csv = rows.map(row => row.map(quote).join(',')).join('\r\n');
+  const href = URL.createObjectURL(new Blob(['\ufeff', csv], { type: 'text/csv;charset=utf-8' }));
+  Object.assign(document.createElement('a'), { href, download: filename }).click();
+  setTimeout(() => URL.revokeObjectURL(href), 1000);
+}
+
 export function Budget() {
   const [current, setCurrent] = useState(() => calculateBudget({ name: '', people: 2, days: 3, budget: 80000, priority: -1 }));
   const [plans, setPlans] = useState([]);
@@ -44,6 +56,13 @@ export function Budget() {
     const plan = { ...current, id, name: current.name || 'プラン ' + id };
     setPlans(previous => [...previous, plan]);
     setStatus(plan.name + 'を追加しました。');
+  }
+
+  function exportPlans() {
+    downloadCsv('travel-budget.csv', [
+      ['プラン', '人数', '日数', '予算', ...categories.map(category => category.label), '見込み総額', '一人当たり', '残金'],
+      ...plans.map(plan => [plan.name, plan.people, plan.days, plan.budget, ...plan.allocation, plan.total, Math.round(plan.total / plan.people), plan.left]),
+    ]);
   }
 
   let position = 0;
@@ -91,7 +110,7 @@ export function Budget() {
       </section>
     </div>
     {plans.length > 0 && <section className="panel">
-      <h2>プラン比較</h2>
+      <div className="panel-head"><h2>プラン比較</h2><button type="button" onClick={exportPlans}>比較表をCSVで保存</button></div>
       <div className="scroll" tabIndex={0} role="region" aria-label="プランの比較表"><table className="comparison-table"><thead><tr>
         <th>プラン</th><th>条件</th><th>予算</th>{categories.map(({ label }) => <th key={label}>{label}</th>)}
         <th>見込み総額</th><th>一人当たり</th><th>残金</th><th>操作</th>

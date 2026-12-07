@@ -208,3 +208,15 @@ td input[type=number] { width: 4.5em; }
   .apphead .source-link { grid-row: 1; grid-column: 3; justify-self: end; }
   .apphead > :last-child { grid-row: 1; grid-column: 2; }
 }
+
+:root { background: #edf5f5; color: var(--ink); --accent: #14675d; --surface: #fcffff; --well: #ffffff; --line: #cbdddd; --soft-line: #cbdddd; }
+:root { color-scheme: light; --accent-ink: #fff; --danger: #982f22; --positive: #235b40; --ink: #24313c; --muted: #52616b; --dim: #636b73; }
+.apphead::before { opacity: .55; }
+button:hover:not(:disabled) { background: color-mix(in srgb, var(--accent) 10%, var(--well)); }
+button.primary:hover:not(:disabled) { background: color-mix(in srgb, var(--accent) 88%, #15202a); }
+th { background: color-mix(in srgb, var(--line) 60%, var(--well)); }
+tbody tr:hover td { background-color: #182f4610; }
+.status.warn, p.warn { background: #fbe4db; }
+.scroll { scrollbar-color: #77848a var(--well); }
+
+.apphead{background:linear-gradient(110deg,#d2ede7,#eef9fb)}.budget-detail{gap:24px}.budget-chart{width:min(100%,215px)}.split>form{border-top:4px solid #77c9b8}.comparison-table td{white-space:nowrap}
